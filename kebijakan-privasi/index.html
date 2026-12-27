@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kebijakan Privasi | Nugmind Studio Publisher</title>
+  <meta name="description" content="Kebijakan privasi resmi untuk aplikasi publisher internal Nugmind Studio yang mengelola publikasi konten ke halaman dan kanal resmi.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-subtle: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.32);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    nav.primary-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    nav.primary-nav a {
+      display: inline-block;
+      min-block-size: 32px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav.primary-nav a:hover,
+    nav.primary-nav a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    nav.primary-nav a[aria-current="page"] {
+      background: var(--accent-soft);
+    }
+
+    main.document {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .meta {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+    }
+
+    .summary-box p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      color: var(--accent);
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 22px 0 8px;
+    }
+
+    p,
+    li {
+      font-size: 0.98rem;
+      color: var(--text-body);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .page-grid {
+      list-style: none;
+      margin: 14px 0 18px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .page-grid li {
+      margin: 0;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    caption {
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #7dd3fc;
+    }
+
+    code {
+      background: rgba(148, 163, 184, 0.18);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: #f8fafc;
+    }
+
+    footer.site-footer {
+      margin-top: 24px;
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer.site-footer nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    footer.site-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer.site-footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      main.document {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link visually-hidden">Langsung ke konten utama</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="https://nugmind.github.io/">Nugmind Studio</a>
+      <nav class="primary-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="https://nugmind.github.io/kebijakan-privasi/" aria-current="page">Kebijakan Privasi</a></li>
+          <li><a href="https://nugmind.github.io/penghapusan-data/">Penghapusan Data</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="document">
+      <p class="eyebrow">Nugmind Studio / Dokumen Legal</p>
+      <h1 id="konten-utama" tabindex="-1">Kebijakan Privasi</h1>
+      <p class="meta">Terakhir diperbarui: 27 Desember 2026 | Berlaku untuk aplikasi <span lang="en">publisher</span> internal Nugmind Studio</p>
+
+      <div class="summary-box">
+        <p>Aplikasi <span lang="en">publisher</span> internal Nugmind Studio digunakan semata-mata oleh pengelola resmi untuk menerbitkan, menjadwalkan, dan memantau kinerja konten di Halaman (<span lang="en">Page</span>) Facebook, akun Instagram profesional, dan akun Threads milik pengelola. Aplikasi ini tidak membuka pendaftaran publik dan tidak menyimpan data pribadi pengguna eksternal.</p>
+      </div>
+
+      <section aria-labelledby="bagian-ruang-lingkup">
+        <h2 id="bagian-ruang-lingkup">1. Ruang Lingkup dan Halaman yang Dicakup</h2>
+        <p>Kebijakan ini menjelaskan cara aplikasi <span lang="en">publisher</span> internal Nugmind Studio menangani data saat terhubung dengan API resmi platform Meta (Facebook, Instagram, dan Threads). Aplikasi ini dikelola secara internal dan tidak ditawarkan sebagai layanan pihak ketiga kepada masyarakat umum.</p>
+        <p>Daftar Halaman dan kanal resmi yang dicakup dalam kebijakan ini:</p>
+        <ul class="page-grid" role="list">
+          <li>Klipzo</li>
+          <li>Unlucky Again</li>
+          <li>Mr. Kepo</li>
+          <li>Busy Man Fit</li>
+          <li>Human, Mostly</li>
+          <li>Darkly Decoded</li>
+          <li>Peekaboo Baby</li>
+          <li>TEDUH</li>
+          <li>Simbah Ngendika</li>
+          <li>Unspkn</li>
+          <li>Ranah Journey</li>
+          <li>SerbaDeal ID</li>
+        </ul>
+        <p>Kebijakan ini juga berlaku bagi Halaman atau kanal resmi lain dalam portofolio Nugmind Studio yang diotorisasi ke aplikasi yang sama, sepanjang tidak menggunakan aplikasi dan kebijakan privasi tersendiri.</p>
+      </section>
+
+      <section aria-labelledby="bagian-data">
+        <h2 id="bagian-data">2. Data yang Diakses dan Diproses</h2>
+        <p>Aplikasi hanya meminta dan memproses informasi minimum yang diperlukan untuk fungsi publikasi dan pelaporan internal:</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Ringkasan kategori data, sumber, dan tujuan pemrosesan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kategori Data</th>
+                <th scope="col">Tujuan Pemrosesan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Identitas Halaman dan akun terhubung (ID, nama, <span lang="en">username</span>)</td>
+                <td>Memastikan konten diterbitkan ke Halaman, akun Instagram, atau akun Threads resmi yang benar.</td>
+              </tr>
+              <tr>
+                <td>Token otorisasi (<span lang="en">System User</span> atau <span lang="en">Page access token</span>)</td>
+                <td>Melakukan autentikasi ke API resmi Meta dari server internal pengelola. Token tidak pernah dipublikasikan.</td>
+              </tr>
+              <tr>
+                <td>Konten publikasi (teks takarir, gambar, video, <span lang="en">Reels</span>, dan metadata jadwal)</td>
+                <td>Mengunggah dan menerbitkan konten asli milik pengelola beserta catatan riwayat unggahan (<span lang="en">post ID</span>, waktu tayang, status publikasi).</td>
+              </tr>
+              <tr>
+                <td>Statistik performa konten (<span lang="en">insights</span> agregat)</td>
+                <td>Membaca metrik tayangan, jangkauan, klik, dan interaksi secara agregat untuk evaluasi mutu konten internal.</td>
+              </tr>
+              <tr>
+                <td>Korespondensi email</td>
+                <td>Jika Anda menghubungi kontak resmi kami, alamat email dan isi pesan hanya dipakai untuk menanggapi permintaan Anda.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Aplikasi ini <strong>tidak</strong> mengumpulkan kata sandi pengguna, <strong>tidak</strong> mengambil data pribadi pengunjung di luar metrik agregat platform, dan <strong>tidak</strong> memuat skrip pelacak iklan atau piksel analitik pihak ketiga.</p>
+      </section>
+
+      <section aria-labelledby="bagian-penggunaan">
+        <h2 id="bagian-penggunaan">3. Penggunaan dan Pembagian Data</h2>
+        <ul>
+          <li>Data hanya digunakan untuk operasional publikasi konten, verifikasi teknis, dan pelaporan internal atas Halaman dan akun resmi yang dikelola.</li>
+          <li>Kami tidak menjual, menyewakan, memperdagangkan, atau menyerahkan data apa pun kepada pialang data atau pihak ketiga untuk tujuan periklanan.</li>
+          <li>Pertukaran data hanya terjadi dengan layanan resmi tempat konten diterbitkan (Meta Platforms untuk Facebook, Instagram, dan Threads) sesuai kebijakan privasi penyedia layanan tersebut.</li>
+          <li>Halaman statis ini dihosting di GitHub Pages. GitHub dapat memproses log permintaan teknis standar untuk penyediaan dan keamanan situs sesuai kebijakan privasi GitHub.</li>
+        </ul>
+        <p>Rujukan kebijakan pihak ketiga terkait:</p>
+        <ul>
+          <li><a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer">Kebijakan Privasi Meta</a></li>
+          <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">Pernyataan Privasi GitHub</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="bagian-keamanan">
+        <h2 id="bagian-keamanan">4. Penyimpanan dan Keamanan</h2>
+        <p>Kredensial dan token otorisasi disimpan secara terpisah per proyek di server internal pengelola dengan izin akses berkas terbatas. Berkas media sementara dan antrean unggahan dihapus otomatis setelah konten berhasil diterbitkan ke platform tujuan.</p>
+        <p>Situs web ini tidak menyediakan formulir masuk (<span lang="en">login</span>), tidak menerima pengisian token, dan tidak menyimpan <span lang="en">cookie</span> pelacakan.</p>
+      </section>
+
+      <section aria-labelledby="bagian-retensi">
+        <h2 id="bagian-retensi">5. Retensi dan Penghapusan Data</h2>
+        <p>Catatan operasional unggahan hanya disimpan selama diperlukan untuk audit internal dan pencegahan unggahan ganda. Apabila Anda ingin mencabut akses aplikasi atau mengajukan penghapusan data terkait interaksi atau korespondensi, ikuti petunjuk lengkap pada halaman <a href="https://nugmind.github.io/penghapusan-data/">Petunjuk Penghapusan Data</a>.</p>
+      </section>
+
+      <section aria-labelledby="bagian-kontak">
+        <h2 id="bagian-kontak">6. Perubahan Kebijakan dan Kontak Resmi</h2>
+        <p>Kebijakan ini dapat diperbarui sewaktu-waktu apabila terdapat perubahan cakupan Halaman, fitur publikasi, atau ketentuan platform Meta. Tanggal pembaruan terakhir tertera pada bagian atas halaman ini.</p>
+        <p>Untuk pertanyaan mengenai privasi atau data, hubungi pengelola resmi melalui email: <a href="mailto:support@mrnugi.com">support@mrnugi.com</a>. Mohon jangan mengirimkan kata sandi, kode OTP, atau <span lang="en">access token</span> dalam email Anda.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Nugmind Studio</span>
+      <nav aria-label="Navigasi dokumen legal">
+        <ul>
+          <li><a href="https://nugmind.github.io/kebijakan-privasi/">Kebijakan Privasi</a></li>
+          <li><a href="https://nugmind.github.io/penghapusan-data/">Penghapusan Data</a></li>
+          <li><a href="mailto:support@mrnugi.com">support@mrnugi.com</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penghapusan Data | Nugmind Studio Publisher</title>
+  <meta name="description" content="Petunjuk pencabutan akses dan penghapusan data untuk aplikasi publisher internal Nugmind Studio.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-subtle: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.32);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-body);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header.site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .brand {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    nav.primary-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    nav.primary-nav a {
+      display: inline-block;
+      min-block-size: 32px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav.primary-nav a:hover,
+    nav.primary-nav a[aria-current="page"] {
+      color: var(--accent);
+    }
+
+    nav.primary-nav a[aria-current="page"] {
+      background: var(--accent-soft);
+    }
+
+    main.document {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 0 0 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.2vw, 2.1rem);
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .meta {
+      margin: 0 0 24px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 28px;
+    }
+
+    .summary-box p {
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      color: var(--accent);
+      margin: 34px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 22px 0 8px;
+    }
+
+    p,
+    li {
+      font-size: 0.98rem;
+      color: var(--text-body);
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul,
+    ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .page-grid {
+      list-style: none;
+      margin: 14px 0 18px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .page-grid li {
+      margin: 0;
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .note-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+
+    .note-box p {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: #7dd3fc;
+    }
+
+    footer.site-footer {
+      margin-top: 24px;
+      padding: 16px 4px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    footer.site-footer nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    footer.site-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer.site-footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      main.document {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link visually-hidden">Langsung ke konten utama</a>
+
+  <div class="shell">
+    <header class="site-header">
+      <a class="brand" href="https://nugmind.github.io/">Nugmind Studio</a>
+      <nav class="primary-nav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="https://nugmind.github.io/kebijakan-privasi/">Kebijakan Privasi</a></li>
+          <li><a href="https://nugmind.github.io/penghapusan-data/" aria-current="page">Penghapusan Data</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="document">
+      <p class="eyebrow">Nugmind Studio / Permintaan Penghapusan Data</p>
+      <h1 id="konten-utama" tabindex="-1">Petunjuk Penghapusan Data</h1>
+      <p class="meta">Terakhir diperbarui: 27 Desember 2026 | Berlaku untuk aplikasi <span lang="en">publisher</span> internal Nugmind Studio</p>
+
+      <div class="summary-box">
+        <p>Aplikasi <span lang="en">publisher</span> internal Nugmind Studio hanya digunakan untuk publikasi konten resmi pengelola dan <strong>tidak menyimpan basis data akun atau data pribadi pengguna eksternal</strong>. Namun, apabila Anda pernah berinteraksi, ingin mencabut izin aplikasi, atau ingin meminta penghapusan korespondensi terkait, Anda dapat mengikuti langkah di bawah ini.</p>
+      </div>
+
+      <section aria-labelledby="bagian-cakupan">
+        <h2 id="bagian-cakupan">1. Halaman dan Kanal yang Dicakup</h2>
+        <p>Petunjuk ini berlaku untuk aplikasi <span lang="en">publisher</span> internal yang melayani Halaman dan kanal berikut:</p>
+        <ul class="page-grid" role="list">
+          <li>Klipzo</li>
+          <li>Unlucky Again</li>
+          <li>Mr. Kepo</li>
+          <li>Busy Man Fit</li>
+          <li>Human, Mostly</li>
+          <li>Darkly Decoded</li>
+          <li>Peekaboo Baby</li>
+          <li>TEDUH</li>
+          <li>Simbah Ngendika</li>
+          <li>Unspkn</li>
+          <li>Ranah Journey</li>
+          <li>SerbaDeal ID</li>
+        </ul>
+        <p>Petunjuk ini juga berlaku untuk Halaman atau kanal resmi lain dalam portofolio Nugmind Studio yang diotorisasi pada aplikasi yang sama.</p>
+      </section>
+
+      <section aria-labelledby="bagian-cabut-akses">
+        <h2 id="bagian-cabut-akses">2. Cara Mencabut Akses Aplikasi Secara Mandiri</h2>
+        <p>Jika Anda adalah pemilik atau admin akun yang pernah memberi izin ke aplikasi ini, Anda dapat langsung mencabut akses melalui pengaturan platform Meta:</p>
+        <ol>
+          <li>Buka <strong>Pengaturan &amp; Privasi</strong> (<span lang="en">Settings &amp; Privacy</span>) pada akun Facebook, Instagram, atau Threads Anda.</li>
+          <li>Pilih menu <strong>Pengaturan</strong> (<span lang="en">Settings</span>).</li>
+          <li>Masuk ke bagian <strong>Integrasi Bisnis</strong> (<span lang="en">Business Integrations</span>) atau <strong>Aplikasi dan Situs Web</strong> (<span lang="en">Apps and Websites</span>).</li>
+          <li>Cari nama aplikasi <span lang="en">publisher</span> Nugmind Studio yang terhubung.</li>
+          <li>Pilih <strong>Hapus</strong> (<span lang="en">Remove</span>) untuk mencabut seluruh izin akses token secara seketika.</li>
+        </ol>
+        <p>Untuk pengelola internal yang menggunakan <span lang="en">System User</span> di Meta Business Settings, pencabutan akses juga dapat dilakukan melalui menu <strong>Users &gt; System Users</strong> dengan mencabut penugasan aset Halaman atau menghapus token terkait.</p>
+      </section>
+
+      <section aria-labelledby="bagian-minta-hapus">
+        <h2 id="bagian-minta-hapus">3. Cara Mengajukan Permintaan Penghapusan Data</h2>
+        <p>Jika Anda ingin meminta penghapusan catatan korespondensi email, log operasional tertentu, atau informasi lain yang mungkin tersimpan secara internal oleh Nugmind Studio, silakan kirim permintaan ke:</p>
+        <ul>
+          <li><strong>Email resmi:</strong> <a href="mailto:support@mrnugi.com?subject=Permintaan%20Penghapusan%20Data%20-%20Nugmind%20Studio">support@mrnugi.com</a></li>
+          <li><strong>Subjek email:</strong> Permintaan Penghapusan Data - Nugmind Studio</li>
+          <li><strong>Informasi yang perlu disertakan:</strong> nama Halaman atau kanal terkait, deskripsi singkat data yang ingin dihapus, dan alamat email untuk konfirmasi.</li>
+        </ul>
+        <div class="note-box">
+          <p><strong>Peringatan keamanan:</strong> Jangan pernah mengirimkan kata sandi, kode OTP, tangkapan layar token, atau <span lang="en">access token</span> dalam email permintaan penghapusan data.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="bagian-proses">
+        <h2 id="bagian-proses">4. Proses Verifikasi dan Waktu Penyelesaian</h2>
+        <ol>
+          <li>Kami akan meninjau permintaan dan memverifikasi bahwa pemohon memiliki wewenang atas data yang dimaksud.</li>
+          <li>Data internal yang relevan (termasuk berkas log atau korespondensi yang dapat dihapus secara sah) akan dihapus dan akses terkait akan dicabut bila diminta.</li>
+          <li>Konfirmasi penyelesaian akan dikirimkan ke alamat email pemohon paling lambat dalam <strong>7 hari kerja</strong>.</li>
+        </ol>
+        <p>Perlu diperhatikan bahwa pencabutan akses atau penghapusan catatan internal tidak otomatis menghapus postingan yang sudah tayang di Facebook, Instagram, atau Threads. Penghapusan konten publik di platform dilakukan langsung melalui pengaturan Halaman atau akun terkait sesuai kebijakan Meta.</p>
+      </section>
+
+      <section aria-labelledby="bagian-terkait">
+        <h2 id="bagian-terkait">5. Dokumen Terkait</h2>
+        <p>Informasi lengkap mengenai kategori data, penyimpanan, dan penggunaan layanan dapat dibaca pada <a href="https://nugmind.github.io/kebijakan-privasi/">Kebijakan Privasi Nugmind Studio Publisher</a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Nugmind Studio</span>
+      <nav aria-label="Navigasi dokumen legal">
+        <ul>
+          <li><a href="https://nugmind.github.io/kebijakan-privasi/">Kebijakan Privasi</a></li>
+          <li><a href="https://nugmind.github.io/penghapusan-data/">Penghapusan Data</a></li>
+          <li><a href="mailto:support@mrnugi.com">support@mrnugi.com</a></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
